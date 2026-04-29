@@ -12,7 +12,8 @@ export interface ChatMessage {
   timestamp: Date;
 }
 
-const WS_URL = `ws://${window.location.hostname || "localhost"}:8000/ws`;
+const wsProtocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+const WS_URL = `${wsProtocol}//${window.location.host}/ws`;
 
 const App: React.FC = () => {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
