@@ -66,12 +66,13 @@ app.add_middleware(
 
 app.include_router(ws_router)
 
-# Serve frontend build if available
-_frontend_build = Path(__file__).resolve().parent.parent / "frontend" / "build"
-if _frontend_build.exists():
-    app.mount("/", StaticFiles(directory=str(_frontend_build), html=True), name="frontend")
-
 
 @app.get("/health")
 async def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+# Serve frontend build if available — must be last so API routes take priority
+_frontend_build = Path(__file__).resolve().parent.parent / "frontend" / "build"
+if _frontend_build.exists():
+    app.mount("/", StaticFiles(directory=str(_frontend_build), html=True), name="frontend")
